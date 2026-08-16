@@ -4,7 +4,6 @@
 *.zip
 
 # Ignore extracted heavy frames (since they are hundreds of megabytes of binary data)
-pizza_frames/
 stitch_kitchen/
 
 # System / IDE files

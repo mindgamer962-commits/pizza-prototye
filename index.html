@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>L'Artigiano Pizza Delivery</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#b51b17",
+                      "background": "#fbf9f5",
+                      "on-error": "#ffffff",
+                      "secondary": "#3b6934",
+                      "surface-dim": "#dbdad6",
+                      "tertiary-fixed-dim": "#c7c6c3",
+                      "inverse-primary": "#ffb4aa",
+                      "paper-shadow": "#D4CEC3",
+                      "on-primary-fixed-variant": "#930006",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#464744",
+                      "tomato-red": "#E03C31",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#b91e19",
+                      "surface": "#fbf9f5",
+                      "on-primary-container": "#fffbff",
+                      "hearth-cream": "#FBF9F5",
+                      "tertiary": "#5c5c59",
+                      "on-tertiary-fixed": "#1b1c1a",
+                      "basil-green": "#2D5A27",
+                      "secondary-container": "#b9eeab",
+                      "charcoal": "#1B1C1A",
+                      "surface-variant": "#e4e2de",
+                      "tertiary-container": "#757572",
+                      "secondary-fixed": "#bcf0ae",
+                      "tertiary-fixed": "#e4e2df",
+                      "outline": "#8f706b",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#a1d494",
+                      "surface-container-low": "#f5f3ef",
+                      "on-secondary-container": "#3f6d38",
+                      "surface-bright": "#fbf9f5",
+                      "on-tertiary-container": "#fefcf8",
+                      "on-background": "#1b1c1a",
+                      "outline-variant": "#e4beb9",
+                      "primary-container": "#d9372d",
+                      "inverse-surface": "#30312e",
+                      "on-surface-variant": "#5b403c",
+                      "on-secondary-fixed-variant": "#23501e",
+                      "on-primary-fixed": "#410001",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#f2f0ed",
+                      "surface-container": "#efeeea",
+                      "surface-container-highest": "#e4e2de",
+                      "on-secondary-fixed": "#002201",
+                      "primary-fixed": "#ffdad5",
+                      "error-container": "#ffdad6",
+                      "primary-fixed-dim": "#ffb4aa",
+                      "surface-container-high": "#eae8e4",
+                      "on-surface": "#1b1c1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "48px",
+                      "margin-mobile": "20px",
+                      "stack-lg": "24px",
+                      "base": "8px",
+                      "gutter-mobile": "16px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["EB Garamond"],
+                      "display-lg": ["EB Garamond"],
+                      "headline-md": ["EB Garamond"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "12px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "label-lg": ["14px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                      "display-lg": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                      "headline-md": ["32px", {"lineHeight": "38px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Custom scroll-down hero styling */
+        #animation-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased pb-24 md:pb-0">
+
+    <!-- Top Navigation (Mobile TopAppBar JSON) -->
+    <header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-xl docked full-width top-0 sticky shadow-sm dark:shadow-none flex justify-between items-center w-full px-margin-mobile py-4 z-50 md:hidden">
+        <button aria-label="Change Location" class="flex items-center text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+            <span class="material-symbols-outlined mr-2" style="font-variation-settings: 'FILL' 1;">location_on</span>
+            <span class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed font-semibold">Deliver to: Home</span>
+            <span class="material-symbols-outlined ml-1">expand_more</span>
+        </button>
+        <button aria-label="User Profile" class="hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+            <img alt="User profile photo" class="w-10 h-10 rounded-full object-cover border-2 border-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALPZPV_juFKqTOLRq00vXqnuRRrolUyRSpxsdcpGPOi8UaC4wCDGRPkUR_W3CeO0rOA3SFb7-NayGUMSUdH7xLGOWxl0ixhksZMwcocx0iZJ9UVaXGTRtwXLY_7S4e3WA3khy59Fl_t7VDkFE4IgiMoVqeJA5lZMjcZJ04j1jyLnBxwjr998_qO20GklSvQqqneIFtRp-7DKYk6t2ZxcbQxrfByy5TR5BsaoLiNQYF2LSld0k2wc2NWQ"/>
+        </button>
+    </header>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex justify-between items-center w-full px-8 py-6 bg-surface/80 backdrop-blur-xl top-0 sticky z-50 border-b border-surface-container-high shadow-sm">
+        <div class="flex items-center gap-8">
+            <h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">L'Artigiano</h1>
+            <div class="flex gap-6">
+                <a class="font-label-lg text-label-lg text-primary font-semibold hover:opacity-80 transition-opacity" href="#">Home</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Menu</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Orders</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                <input class="pl-10 pr-4 py-2 bg-surface-container-low border border-surface-variant rounded-full font-body-md text-on-surface focus:outline-none focus:border-tomato-red focus:ring-1 focus:ring-tomato-red w-64 transition-all" placeholder="Search pizza..." type="text"/>
+            </div>
+            <button id="book-btn" class="bg-tomato-red text-white font-label-lg text-label-lg px-6 py-2.5 rounded-lg hover:opacity-90 transition-opacity flex items-center gap-2 shadow-sm">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+                Book
+            </button>
+            <div id="open-cart-btn" class="relative cursor-pointer hover:opacity-80 transition-opacity active:scale-95 flex items-center">
+                <span class="material-symbols-outlined text-charcoal text-2xl">shopping_cart</span>
+                <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-tomato-red text-white text-[10px] w-4.5 h-4.5 rounded-full flex items-center justify-center font-bold opacity-0 scale-75 transition-all duration-300">0</span>
+            </div>
+            <button aria-label="User Profile" class="hover:opacity-80 transition-opacity">
+                <img alt="User Profile" class="w-10 h-10 rounded-full object-cover border-2 border-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnBSihdftC7BzZp6m4i0u--1KPyxOlgv2GVAIaM-kdRusIxhR5-3D7sBDQZ6xFFADcvzqIMNOiuhlTB6SWYB0iUolRdDLsvVXKy9JhOI6EoWUkIiSSr2Rt5oQwuUHqGZcSthwgbFxPwfFv1KvktJYxYsstun7Mi5Dkoc_-GD3ra8OXH2OuexSoPjte4lhToBI1WyS06Nfhk8MLND4lbASlK64FP8cPB5OnfIrc7xdOkpBrTHm4SnpkTg"/>
+            </button>
+        </div>
+    </nav>
+
+    <!-- FULLSCREEN DYNAMIC SCROLL CONTAINER (Integrated Hero Section) -->
+    <div id="animation-container" class="relative w-full" style="height: 380vh;">
+        <!-- Sticky viewport wrapper inside the scroll track -->
+        <div class="sticky top-0 left-0 w-full h-screen overflow-hidden z-20 bg-black">
+            <!-- Canvas player -->
+            <canvas id="animation-canvas"></canvas>
+
+            <!-- Loader HUD Overlay -->
+            <div id="loader" class="absolute inset-0 bg-[#0b0a0a] flex flex-col justify-center items-center z-50 transition-opacity duration-700">
+                <div class="w-12 h-12 border-4 border-tomato-red/20 border-t-tomato-red rounded-full animate-spin mb-4"></div>
+                <h3 class="text-white tracking-widest font-black text-xl">L'ARTIGIANO</h3>
+                <p id="loader-status" class="text-sm text-on-surface-variant mt-2">Preparing 4K Slow-Baked Experience (0%)...</p>
+            </div>
+
+            <!-- UI Details Overlay (Only progress bar and HUD, no center text overlays!) -->
+            <div class="absolute inset-0 z-30 flex flex-col justify-between p-6 md:p-12 pointer-events-none">
+                <!-- Progress Line at the very top of canvas frame -->
+                <div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full w-0 bg-gradient-to-r from-tomato-red to-orange-500 transition-all duration-100 shadow-md"></div>
+                </div>
+
+                <!-- Footer Status HUD & Prompt -->
+                <div class="w-full flex justify-between items-center text-white/70 text-xs">
+                    <div class="bg-black/50 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full flex gap-3">
+                        <span>FRAME: <strong id="hud-frame" class="text-white">0001</strong></span>
+                        <span class="text-white/20">|</span>
+                        <span>PROGRESS: <strong id="hud-percent" class="text-white">0%</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-black/50 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full">
+                        <span class="font-semibold text-tomato-red">SCROLL TO BAKE</span>
+                        <span class="w-1.5 h-1.5 bg-tomato-red rounded-full animate-bounce"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN BODY CONTENT -->
+    <main class="relative z-30 bg-background w-full max-w-7xl mx-auto md:px-8">
+        <div class="px-margin-mobile py-section-gap md:px-0">
+            
+            <!-- Delivery Status & Search (Mobile visible) -->
+            <div class="flex flex-col md:hidden gap-stack-lg mb-section-gap">
+                <div class="bg-surface-container-low p-1 rounded-xl flex shadow-sm border border-surface-variant">
+                    <button class="flex-1 py-3 text-center rounded-lg bg-surface shadow-sm font-label-lg text-label-lg text-primary border border-surface-variant">Deliver Now</button>
+                    <button class="flex-1 py-3 text-center rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface/50 transition-colors">Schedule</button>
+                </div>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                    <input class="w-full pl-12 pr-4 py-4 bg-surface rounded-xl border border-charcoal focus:border-tomato-red focus:ring-1 focus:ring-tomato-red font-body-md text-on-surface shadow-sm transition-colors outline-none" placeholder="Search for Margherita, Diavola..." type="text"/>
+                </div>
+            </div>
+
+            <!-- Delivery Info Banner (Desktop) -->
+            <div class="hidden md:flex justify-between items-center bg-surface-container p-6 rounded-xl mb-section-gap shadow-sm border border-surface-variant">
+                <div class="flex items-center gap-4">
+                    <div class="bg-secondary-container p-3 rounded-full">
+                        <span class="material-symbols-outlined text-on-secondary-container">schedule</span>
+                    </div>
+                    <div>
+                        <h3 class="font-label-lg text-label-lg text-on-surface">Estimated Delivery Time</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant">30 - 45 minutes</p>
+                    </div>
+                </div>
+                <button class="text-tomato-red font-label-lg text-label-lg hover:underline flex items-center gap-1">
+                    Change Time
+                    <span class="material-symbols-outlined text-sm">edit</span>
+                </button>
+            </div>
+
+            <!-- Popular Pizzas Carousel -->
+            <div class="mb-section-gap">
+                <div class="flex justify-between items-end mb-stack-lg">
+                    <h2 class="font-headline-md text-headline-md text-charcoal">Popular Pizzas</h2>
+                    <a class="font-label-lg text-label-lg text-tomato-red hover:underline flex items-center" href="#">
+                        View Menu <span class="material-symbols-outlined ml-1 text-sm">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="flex overflow-x-auto gap-stack-lg pb-8 no-scrollbar snap-x snap-mandatory -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+                    <!-- Pizza Card 1 -->
+                    <div class="min-w-[280px] md:min-w-[320px] bg-surface rounded-2xl overflow-hidden shadow-paper-shadow snap-start flex flex-col group border border-surface-variant/50 relative">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-basil-green/10 text-basil-green font-label-sm px-3 py-1.5 rounded-full backdrop-blur-sm border border-basil-green/20">Vegetarian</span>
+                        </div>
+                        <div class="h-48 overflow-hidden">
+                            <img alt="Margherita Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTjqNgqZyVw_AJCPklG4q4FqR3F8U-y0cuJisTPJnBJLy1Uz5mQEu3cz_tBfKmJse7omxd1Yw3g6rKyiUrEzuTsvyODjC4xBj1n6V7lLDM5Yz57vCVBjDkg92aCHckBMShm5MPtMV_7L4jwt-h6aKGBL9tJZyOn16q_M--polHCu3I7_d6_pvRoLV6iNeqo7HFeTM9qNWwQ6i-KmlZTRl1Nu70WJwqLaq6iFKT0YFbZo2vb-9LLYfpAA"/>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-headline-sm text-headline-sm text-charcoal mb-1">Margherita Classica</h3>
+                                <p class="font-body-md text-body-md text-tertiary line-clamp-2 mb-4">San Marzano DOP, fior di latte mozzarella, fresh basil, extra virgin olive oil.</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-auto border-t border-surface-container-high pt-4">
+                                <span class="font-label-lg text-label-lg text-charcoal font-semibold">$18.00</span>
+                                <button class="bg-surface-container-low hover:bg-tomato-red hover:text-white text-tomato-red w-10 h-10 rounded-full flex items-center justify-center transition-colors shadow-sm">
+                                    <span class="material-symbols-outlined">add</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pizza Card 2 -->
+                    <div class="min-w-[280px] md:min-w-[320px] bg-surface rounded-2xl overflow-hidden shadow-paper-shadow snap-start flex flex-col group border border-surface-variant/50 relative">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-tomato-red/10 text-tomato-red font-label-sm px-3 py-1.5 rounded-full backdrop-blur-sm border border-tomato-red/20">Spicy</span>
+                        </div>
+                        <div class="h-48 overflow-hidden">
+                            <img alt="Diavola Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqSLuoq5NVarfYwCK-a2iY_wynp03vPljg4Xzbm7jQe0bRPxbjNqx5nylYHq1MmuXIVF-SO9SUOtmf9LxiwhHxNiQ2kP6GJvqr6Vtoj72VDG0dYo6nlSBtmcKP_szzlLTeHO5ifiqmdavBoG2JPQnHhQCs3cfnF_mktEQNH3Tt99PjhTEwx0zyc7V6Ewae6znOnhwmqWDHoMWfClbeJHPxwhJIvXMmvJR1JyqvPC-sjxwiVpwSo57z9w"/>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-headline-sm text-headline-sm text-charcoal mb-1">Diavola Piccante</h3>
+                                <p class="font-body-md text-body-md text-tertiary line-clamp-2 mb-4">Tomato sauce, mozzarella, spicy Calabrian salami, chili flakes, hot honey drizzle.</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-auto border-t border-surface-container-high pt-4">
+                                <span class="font-label-lg text-label-lg text-charcoal font-semibold">$22.00</span>
+                                <button class="bg-surface-container-low hover:bg-tomato-red hover:text-white text-tomato-red w-10 h-10 rounded-full flex items-center justify-center transition-colors shadow-sm">
+                                    <span class="material-symbols-outlined">add</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pizza Card 3 -->
+                    <div class="min-w-[280px] md:min-w-[320px] bg-surface rounded-2xl overflow-hidden shadow-paper-shadow snap-start flex flex-col group border border-surface-variant/50 relative">
+                        <div class="absolute top-4 left-4 z-10 flex gap-2">
+                            <span class="bg-surface/80 text-charcoal font-label-sm px-3 py-1.5 rounded-full backdrop-blur-sm border border-surface-variant">White Pie</span>
+                        </div>
+                        <div class="h-48 overflow-hidden">
+                            <img alt="Quattro Formaggi Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAg3dfH8hcFfCA3Mv1jemvVryUs7RsaDvVfmrC9TunTU1xhHatYnnI52ULBSRvczkzKAUbpyNPbCfZbuoWUtcbgpihAeCMWsNOmLv3oKRwOgpDIuXU5gpY-S3PWPcaSC_0B3uabO1tT4JUoiKkfDBTv84Ir1nN0OtWQlKlTdfg4FFGT5RTIjwphafiVo5laNmpupbq3AJBqjnUN2xHEuil8JdT1K2xMiELbVknyXy5Q0BBz0pguuO36A"/>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-headline-sm text-headline-sm text-charcoal mb-1">Quattro Formaggi</h3>
+                                <p class="font-body-md text-body-md text-tertiary line-clamp-2 mb-4">Fior di latte, gorgonzola dolce, parmigiano reggiano, provola affumicata.</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-auto border-t border-surface-container-high pt-4">
+                                <span class="font-label-lg text-label-lg text-charcoal font-semibold">$24.00</span>
+                                <button class="bg-surface-container-low hover:bg-tomato-red hover:text-white text-tomato-red w-10 h-10 rounded-full flex items-center justify-center transition-colors shadow-sm">
+                                    <span class="material-symbols-outlined">add</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento Grid Highlights -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-section-gap">
+                <!-- Loyalty/Promo Card -->
+                <div class="md:col-span-2 bg-surface-variant rounded-2xl p-8 relative overflow-hidden flex flex-col justify-center min-h-[240px]">
+                    <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-20">
+                        <img alt="Texture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrdLZjaPsqz4PX9C_3mloLv_isC3PqrLzbEb1iSBy1IoydVkfWaHsbBgj2ALv-rvA66Tt_GuHOP9e0p731j6BsSRMOVFObyG2UKMGzrVRNSxVzjr_7-5MMKfgIb_9MTbz41bAEqMYZr2V2caYPob7E1QUhM3591OMwV38BIwjtWN1ub_pT1ay8BbUjlWuYbHN6JNTFFXh4oNyujm_6MpmvGPZJxqxb6wSnBpXb4Jqz1p1UaEjM3K4Jgw"/>
+                    </div>
+                    <div class="relative z-10 max-w-sm">
+                        <span class="font-label-sm text-label-sm text-tomato-red tracking-widest uppercase mb-2 block">L'Artigiano Club</span>
+                        <h3 class="font-headline-md text-headline-md text-charcoal mb-3">Earn slices on every order.</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Join our loyalty program and get a free pizza for every 10 slices you collect.</p>
+                        <button class="font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors flex items-center font-semibold">
+                            Join the Club <span class="material-symbols-outlined ml-1">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Small Call to Action -->
+                <div class="bg-secondary text-on-secondary rounded-2xl p-8 flex flex-col justify-between min-h-[240px] relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-secondary to-on-secondary-fixed-variant opacity-80"></div>
+                    <div class="relative z-10 flex flex-col h-full justify-between">
+                        <span class="material-symbols-outlined text-4xl mb-4">local_shipping</span>
+                        <div>
+                            <h3 class="font-headline-sm text-headline-sm mb-2">Track Order</h3>
+                            <p class="font-body-md text-body-md text-on-secondary/80 mb-4 text-sm">See exactly where your pizza is.</p>
+                            <button class="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white font-label-lg text-label-lg px-4 py-2 rounded-lg transition-colors w-full text-center">
+                                View Status
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bottom Navigation (Mobile Only) -->
+    <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-surface/90 dark:bg-surface/90 backdrop-blur-xl shadow-sm md:hidden rounded-t-xl">
+        <button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed hover:text-primary transition-colors group">
+            <span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">home</span>
+            <span class="font-label-sm text-label-sm">Home</span>
+        </button>
+        <button class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim hover:text-primary transition-colors group">
+            <span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">restaurant_menu</span>
+            <span class="font-label-sm text-label-sm">Menu</span>
+        </button>
+        <button class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim hover:text-primary transition-all duration-300 scale-125 -translate-y-4 active:scale-90">
+            <div class="bg-tomato-red text-white p-3 rounded-full shadow-lg flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+            </div>
+            <span class="font-label-sm text-label-sm text-tomato-red mt-1">Book</span>
+        </button>
+        <button class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim hover:text-primary transition-colors group">
+            <span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">receipt_long</span>
+            <span class="font-label-sm text-label-sm">Orders</span>
+        </button>
+        <button class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim hover:text-primary transition-colors group">
+            <span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">person</span>
+            <span class="font-label-sm text-label-sm">Profile</span>
+        </button>
+    </nav>
+
+    <!-- Shopping Cart Drawer (Right Slide-over Panel) -->
+    <div id="cart-drawer-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] opacity-0 invisible transition-all duration-300"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-screen w-full max-w-md bg-background border-l border-surface-variant shadow-2xl z-[101] translate-x-full transition-transform duration-300 flex flex-col justify-between p-6">
+        <div>
+            <!-- Drawer Header -->
+            <div class="flex justify-between items-center pb-6 border-b border-surface-variant">
+                <div class="flex items-center gap-2 text-primary font-bold">
+                    <span class="material-symbols-outlined text-2xl">local_pizza</span>
+                    <h2 class="text-xl font-bold text-charcoal">Your Order</h2>
+                </div>
+                <button id="close-cart-btn" class="text-on-surface-variant hover:text-charcoal w-8 h-8 rounded-full flex items-center justify-center bg-surface-container hover:bg-surface-variant transition-colors">
+                    <span class="material-symbols-outlined text-sm">close</span>
+                </button>
+            </div>
+
+            <!-- Drawer Items (Scrollable List) -->
+            <div id="cart-items-list" class="flex-grow overflow-y-auto py-6 space-y-4 max-h-[calc(100vh-220px)] no-scrollbar">
+                <div id="empty-cart-message" class="text-center py-12">
+                    <span class="material-symbols-outlined text-4xl text-on-surface-variant/40 mb-3">shopping_cart</span>
+                    <p class="text-sm text-on-surface-variant">Your cart is empty.</p>
+                    <p class="text-xs text-on-surface-variant/60 mt-1">Add a wood-fired slice to get started!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="border-t border-surface-variant pt-6 space-y-4">
+            <div class="flex justify-between items-center text-sm font-semibold text-charcoal">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <button id="place-order-btn" class="w-full bg-tomato-red text-white py-4 rounded-xl font-label-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 disabled:pointer-events-none" disabled>
+                <span class="material-symbols-outlined text-sm">shopping_bag</span>
+                Place Order
+            </button>
+        </div>
+    </div>
+
+    <!-- Booking Experience Modal -->
+    <div id="booking-modal-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[110] opacity-0 invisible transition-all duration-300"></div>
+    <div id="booking-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background border border-surface-variant w-[90%] max-w-md rounded-2xl shadow-2xl p-6 z-[111] opacity-0 invisible scale-95 transition-all duration-300">
+        <!-- Modal Header -->
+        <div class="flex justify-between items-center pb-4 border-b border-surface-variant">
+            <div class="flex items-center gap-2 text-primary font-bold">
+                <span class="material-symbols-outlined text-2xl">restaurant</span>
+                <h2 class="text-xl font-bold text-charcoal">Book a Pizza Experience</h2>
+            </div>
+            <button id="close-booking-btn" class="text-on-surface-variant hover:text-charcoal w-8 h-8 rounded-full flex items-center justify-center bg-surface-container hover:bg-surface-variant transition-colors">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+
+        <!-- Modal Form -->
+        <form id="booking-form" class="py-4 space-y-4">
+            <div>
+                <label for="booking-name" class="block text-xs font-bold text-charcoal mb-1 uppercase tracking-wider">Your Name</label>
+                <input id="booking-name" type="text" required class="w-full px-4 py-3 bg-surface border border-surface-variant rounded-xl text-sm focus:outline-none focus:border-tomato-red focus:ring-1 focus:ring-tomato-red text-charcoal transition-colors" placeholder="e.g. John Doe"/>
+            </div>
+            <div>
+                <label for="booking-contact" class="block text-xs font-bold text-charcoal mb-1 uppercase tracking-wider">Contact Number</label>
+                <input id="booking-contact" type="tel" required class="w-full px-4 py-3 bg-surface border border-surface-variant rounded-xl text-sm focus:outline-none focus:border-tomato-red focus:ring-1 focus:ring-tomato-red text-charcoal transition-colors" placeholder="e.g. +91 9999999999"/>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="booking-date" class="block text-xs font-bold text-charcoal mb-1 uppercase tracking-wider">Choose Date</label>
+                    <input id="booking-date" type="date" required class="w-full px-4 py-3 bg-surface border border-surface-variant rounded-xl text-sm focus:outline-none focus:border-tomato-red focus:ring-1 focus:ring-tomato-red text-charcoal transition-colors"/>
+                </div>
+                <div>
+                    <label for="booking-time" class="block text-xs font-bold text-charcoal mb-1 uppercase tracking-wider">Choose Time</label>
+                    <input id="booking-time" type="time" required class="w-full px-4 py-3 bg-surface border border-surface-variant rounded-xl text-sm focus:outline-none focus:border-tomato-red focus:ring-1 focus:ring-tomato-red text-charcoal transition-colors"/>
+                </div>
+            </div>
+
+            <!-- WhatsApp Action Button -->
+            <button id="send-whatsapp-btn" type="submit" class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white py-4 rounded-xl font-label-lg transition-colors flex items-center justify-center gap-2 shadow-lg mt-6 active:scale-[0.98]">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 001.333 4.993L2 22l5.183-1.359a9.95 9.95 0 004.829 1.243h.004c5.507 0 9.99-4.478 9.99-9.985 0-2.667-1.037-5.176-2.923-7.062A9.916 9.916 0 0012.012 2zm5.728 14.105c-.313.882-1.572 1.624-2.181 1.701-.54.068-1.243.085-2.022-.164-.78-.25-1.745-.638-2.922-1.144-4.887-2.1-8.03-7.03-8.274-7.354-.243-.324-1.993-2.65-1.993-5.06 0-2.41 1.258-3.593 1.703-4.068.446-.475.973-.593 1.298-.593.324 0 .648.005.932.018.3.013.693-.112 1.084.823.405.963 1.38 3.359 1.5 3.61.12.25.2.543.037.882-.162.338-.363.55-.73.975-.365.424-.77.945-1.1 1.272-.365.362-.75.762-.324 1.493.425.73 1.884 3.09 4.048 5.013 2.793 2.484 5.143 3.256 5.873 3.562.73.306 1.157.262 1.59-.237.433-.5 1.884-2.194 2.387-2.943.504-.75.974-.625 1.643-.375.67.25 4.258 2.01 4.99 2.375.73.362 1.218.543 1.393.856.175.313.175 1.812-.138 2.694z"/>
+                </svg>
+                Book via WhatsApp
+            </button>
+        </form>
+    </div>
+
+    <!-- JS connection with cache bust -->
+    <script src="app.js?v=1.4"></script>
+</body>
+</html>

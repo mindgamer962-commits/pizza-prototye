@@ -1,0 +1,334 @@
+:root {
+    --bg-color: #0b0a0a;
+    --text-color: #ffffff;
+    --accent-color: #ff5e3a; /* Warm Pizza Orange-Red */
+    --accent-glow: rgba(255, 94, 58, 0.4);
+    --card-bg: rgba(18, 16, 16, 0.7);
+    --border-color: rgba(255, 94, 58, 0.15);
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    scroll-behavior: auto; /* standard instant scroll updates for canvas */
+}
+
+/* Scroll Track defines the actual scroll height */
+.scroll-track {
+    height: 800vh; /* Adjust for scroll speed/depth */
+    width: 100%;
+    position: relative;
+    pointer-events: none; /* Let overlay capture scroll if necessary, though window handles it */
+}
+
+/* Fullscreen fixed canvas */
+#animation-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    z-index: 1;
+    object-fit: cover; /* Cover viewport while maintaining frame aspect ratio */
+}
+
+/* UI Overlay Container */
+.overlay-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+    pointer-events: none; /* Allow scrolling through the canvas and body */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem;
+}
+
+/* Make interactive components interactive */
+.main-header, .info-card, .scroll-prompt {
+    pointer-events: auto;
+}
+
+/* Top Progress Bar */
+.progress-bar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 10;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-color), #ff9800);
+    box-shadow: 0 0 10px var(--accent-color);
+    transition: width 0.1s ease-out;
+}
+
+/* Loader Overlay */
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #050505;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s;
+}
+
+.loader-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+    max-width: 400px;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 94, 58, 0.1);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    animation: spin 1s infinite linear;
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.loader-content h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 0.2rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff, #888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.loader-content p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Main Header */
+.main-header {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s, transform 0.8s ease;
+    width: 90%;
+    max-width: 800px;
+}
+
+.main-header.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.glowing-accent {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+    z-index: -1;
+    filter: blur(20px);
+}
+
+.glow-text {
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    background: linear-gradient(180deg, #ffffff 30%, #e0e0e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: #a0a0a0;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    margin-bottom: 3rem;
+}
+
+.scroll-prompt {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.arrow-down {
+    width: 12px;
+    height: 12px;
+    border-bottom: 2px solid var(--accent-color);
+    border-right: 2px solid var(--accent-color);
+    transform: rotate(45deg);
+    margin-top: 5px;
+    animation: bounceArrow 1.5s infinite ease-in-out;
+}
+
+/* Info Cards showing up at specific scroll moments */
+.info-card {
+    position: absolute;
+    left: 4rem;
+    top: 50%;
+    transform: translateY(-40%);
+    max-width: 420px;
+    padding: 2.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.8s;
+}
+
+.info-card.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%);
+}
+
+.info-card h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    border-left: 3px solid var(--accent-color);
+    padding-left: 12px;
+}
+
+.info-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #b0b0b0;
+    font-weight: 300;
+}
+
+/* Make alternate cards slide from the right side */
+#sec-3, #sec-5 {
+    left: auto;
+    right: 4rem;
+}
+
+/* HUD Indicator */
+.hud-indicator {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #666;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.hud-label {
+    color: #444;
+}
+
+.hud-val {
+    color: #eee;
+}
+
+.hud-divider {
+    color: #333;
+}
+
+/* Keyframe animations */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes bounceArrow {
+    0%, 100% { transform: translateY(0) rotate(45deg); }
+    50% { transform: translateY(6px) rotate(45deg); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.7; filter: drop-shadow(0 0 2px rgba(255, 94, 58, 0)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 8px var(--accent-color)); }
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+    .overlay-container {
+        padding: 1rem;
+    }
+    
+    .info-card {
+        left: 1rem;
+        right: 1rem !important;
+        bottom: 2rem;
+        top: auto;
+        transform: translateY(20px);
+        max-width: none;
+        padding: 1.5rem;
+    }
+
+    .info-card.active {
+        transform: translateY(0);
+    }
+    
+    .hud-indicator {
+        bottom: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}

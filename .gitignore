@@ -1,0 +1,16 @@
+# Git Ignore configuration for Pizza 2.0
+
+# Ignore large archives
+*.zip
+
+# Ignore extracted heavy frames (since they are hundreds of megabytes of binary data)
+pizza_frames/
+stitch_kitchen/
+
+# System / IDE files
+.DS_Store
+Thumbs.db
+.gemini/
+.agents/
+node_modules/
+dist/
